@@ -339,19 +339,21 @@ const FRETE = [
   {v:15, nome:'Recreio, Vargens, Camorim e Curicica', b:['recreio dos bandeirantes','recreio','vargem grande','vargem pequena','vargens','camorim','curicica']},
   {v:25, nome:'Jacarepaguá e arredores', b:['jacarepagua','taquara','freguesia','freguesia (jacarepagua)','pechincha','anil','tanque','gardenia azul','cidade de deus']},
   {v:30, nome:'Barra, Itanhangá, Joá e Grumari', b:['barra da tijuca','barra','itanhanga','joa','grumari']},
-  {v:50, nome:'Guaratiba, Campo Grande, Bangu e Realengo', b:['guaratiba','barra de guaratiba','pedra de guaratiba','campo grande','bangu','realengo','padre miguel','senador camara']},
-  {v:60, nome:'São Conrado, Gávea, Santa Cruz e Zona Norte próxima', b:['sao conrado','gavea','santa cruz','sepetiba','meier','engenho de dentro','madureira','cascadura','penha','ramos','olaria','iraja','vista alegre']},
+  {v:50, nome:'Guaratiba', b:['guaratiba','barra de guaratiba','pedra de guaratiba']},
+  {v:60, nome:'São Conrado, Gávea e Zona Norte próxima', b:['sao conrado','gavea','meier','engenho de dentro','madureira','cascadura','penha','ramos','olaria','iraja','vista alegre']},
   {v:70, nome:'Zona Sul, Centro e Tijuca', b:['leblon','ipanema','copacabana','lagoa','jardim botanico','humaita','botafogo','leme','urca','flamengo','laranjeiras','catete','gloria','cosme velho','centro','lapa','santa teresa','tijuca','grajau','vila isabel','maracana','andarai','sao cristovao']},
+  {v:150, nome:'Bangu, Realengo, Campo Grande e Santa Cruz', b:['bangu','realengo','padre miguel','senador camara','campo grande','santa cruz','sepetiba']},
   {v:80, nome:'Ilha do Governador, Pavuna e Anchieta', b:['ilha do governador','freguesia (ilha do governador)','jardim guanabara','cacuia','portuguesa','taua','galeao','bancarios','cocota','moneró','monero','pitangueiras','praia da bandeira','ribeira','zumbi','jardim carioca','pavuna','anchieta']}
 ];
 const FRETE_LISTA = [
   [15, 'Recreio, Vargem Grande, Vargem Pequena, Camorim, Curicica'],
   [25, 'Jacarepaguá, Taquara, Freguesia, Pechincha, Anil, Tanque, Gardênia Azul, Cidade de Deus'],
   [30, 'Barra da Tijuca, Itanhangá, Joá, Grumari'],
-  [50, 'Guaratiba, Campo Grande, Bangu, Realengo, Padre Miguel, Senador Camará'],
-  [60, 'São Conrado, Gávea, Santa Cruz, Sepetiba, Méier, Engenho de Dentro, Madureira, Cascadura, Penha, Ramos, Olaria, Irajá, Vista Alegre'],
+  [50, 'Guaratiba, Barra de Guaratiba, Pedra de Guaratiba'],
+  [60, 'São Conrado, Gávea, Méier, Engenho de Dentro, Madureira, Cascadura, Penha, Ramos, Olaria, Irajá, Vista Alegre'],
   [70, 'Leblon, Ipanema, Copacabana, Leme, Lagoa, Jardim Botânico, Humaitá, Botafogo, Urca, Flamengo, Laranjeiras, Catete, Glória, Cosme Velho, Centro, Lapa, Santa Teresa, Tijuca, Grajaú, Vila Isabel, Maracanã, Andaraí, São Cristóvão'],
-  [80, 'Ilha do Governador, Pavuna, Anchieta']
+  [80, 'Ilha do Governador, Pavuna, Anchieta'],
+  [150, 'Bangu, Realengo, Padre Miguel, Senador Camará, Campo Grande, Santa Cruz, Sepetiba']
 ];
 const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 function frete(bairro) {
