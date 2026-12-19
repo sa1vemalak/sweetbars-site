@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* vitrine */
 .stage{position:relative;height:100svh;min-height:640px;background:var(--bg);color:var(--fg);overflow:hidden;transition:background-color .7s cubic-bezier(.6,0,.2,1),color .6s}
-.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:100%;text-align:center;pointer-events:none;color:var(--ac);opacity:.16;white-space:nowrap;font-size:min(23vw,34vh);transition:opacity .4s}
+.ghost{display:none!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:100%;text-align:center;pointer-events:none;color:var(--ac);opacity:.16;white-space:nowrap;font-size:min(23vw,34vh);transition:opacity .4s}
 .ghost span{display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
 .ghost.out span{opacity:0;transform:translateX(-12%)}
 .ghost.in span{opacity:0;transform:translateX(12%)}
@@ -211,9 +211,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <main id="inicio">
 <section class="stage" id="stage" aria-roledescription="vitrine" aria-label="Cardápio de Natal">
   <p class="ghost big" aria-hidden="true"><span id="ghost">PISTACHE</span></p>
-  <img class="fl a" src="img/bri-1.webp" alt="" data-depth="30">
-  <img class="fl b" src="img/bri-2.webp" alt="" data-depth="-24">
-  <img class="fl c" src="img/bri-1.webp" alt="" data-depth="16">
   <div class="prod"><div class="spin" id="spin"><img id="pimg" src="img/blondie-top.webp" alt="Guirlanda Blondie Pistache vista de cima"></div></div>
   <div class="side left" id="left">
     <p class="k">Cardápio de Natal 2026</p>
@@ -250,10 +247,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </section>
 
 <section class="seu">
-  <img class="fl s1" src="img/bri-1.webp" alt="" data-depth="40">
-  <img class="fl s2" src="img/bri-2.webp" alt="" data-depth="-30">
-  <img class="fl s3" src="img/bri-2.webp" alt="" data-depth="22">
-  <img class="fl s4" src="img/bri-1.webp" alt="" data-depth="-36">
   <h2 class="big">Esse é seu.</h2>
   <p class="it">O resto da caixa a gente negocia.</p>
   <button class="go" type="button" id="openCart2">Ver meu pedido</button>
