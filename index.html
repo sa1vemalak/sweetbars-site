@@ -35,18 +35,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* vitrine */
 .stage{position:relative;background:var(--bg);color:var(--fg);overflow:hidden;padding-top:76px;transition:background-color .7s cubic-bezier(.6,0,.2,1),color .6s}
 .poster{position:relative;height:clamp(380px,60svh,740px);display:grid;place-items:center}
-.stack{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;--fs:16vw}
-.stack p{font-size:var(--fs);line-height:.82;white-space:nowrap;will-change:transform}
-.stack p:nth-child(1){color:var(--fg)}
-.stack p:nth-child(2){color:var(--l2)}
-.stack p:nth-child(3){color:var(--fg)}
+.stack{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;--fs:16vw}
+.stack p{font-size:var(--fs);line-height:.84;white-space:nowrap;will-change:transform}
+.stack p{color:var(--fg)}
+.stack p:nth-child(even){color:var(--l2)}
 .crumbs{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .stack span{display:inline-block;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .45s}
 .stack.out p:nth-child(odd) span{transform:translateX(-30%);opacity:0}
-.stack.out p:nth-child(2) span{transform:translateX(30%);opacity:0}
+.stack.out p:nth-child(even) span{transform:translateX(30%);opacity:0}
 .stack.in span{transition:none}
 .stack.in p:nth-child(odd) span{transform:translateX(30%);opacity:0}
-.stack.in p:nth-child(2) span{transform:translateX(-30%);opacity:0}
+.stack.in p:nth-child(even) span{transform:translateX(-30%);opacity:0}
 .prod{position:relative;width:min(48svh,38vw,520px);aspect-ratio:1;z-index:2}
 .prod .spin{width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .prod img{width:100%;height:100%!important;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(30,5,5,.5));will-change:transform}
@@ -468,16 +467,17 @@ function paint(p) {
   if (typeof solid === 'function') solid();
 }
 function fit() {
-  const st = $('stack'), sp = st.querySelector('span');
-  st.style.setProperty('--fs', '100px');
-  const w = sp.getBoundingClientRect().width || 1;
+  const st = $('stack'), word = P[cur].word;
   const W = st.clientWidth, H = st.clientHeight;
-  st.style.setProperty('--fs', Math.min(100 * W * .96 / w, H / (3 * .82) * .98) + 'px');
+  const n = W > 900 ? 6 : 7;
+  const fs = H / (n * .84);
+  st.style.setProperty('--fs', fs + 'px');
+  const line = Array(5).fill(word).join(' ');
+  st.innerHTML = Array.from({length: n}, (_, i) => `<p class="big"><span style="margin-left:${i % 2 ? -fs * 2 : 0}px">${line}</span></p>`).join('');
 }
 addEventListener('resize', fit);
 document.fonts && document.fonts.ready.then(fit);
 function fill(p) {
-  document.querySelectorAll('#stack span').forEach(e => e.textContent = p.word);
   fit();
   $('pimg').src = p.top; $('pimg').alt = p.a + ' ' + p.b;
   $('title').innerHTML = `${p.a} <i>${p.b}</i>`;
@@ -576,14 +576,14 @@ function drawBits() {
 let lastToss = 0;
 
 /* movimento: giro contínuo, giro com o scroll, doces que flutuam com o mouse */
-const pimg = $('pimg'), marq = $('marq'), stackP = [...document.querySelectorAll('#stack p')];
+const pimg = $('pimg'), marq = $('marq');
 const fls = [...document.querySelectorAll('.fl')];
 let mx = 0, my = 0, t0 = performance.now();
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 function frame(t) {
   const y = scrollY, s = (t - t0) / 1000;
   pimg.style.transform = P[cur].spin ? `rotate(${s * 6 + y * .12}deg)` : `translateY(${Math.sin(s * 1.1) * 8}px) rotate(${Math.sin(s * .7) * 3}deg)`;
-  stackP.forEach((e, i) => e.style.transform = `translateX(${(i % 2 ? 1 : -1) * Math.min(y, 900) * .12}px)`);
+  $('stack').querySelectorAll('p').forEach((e, i) => e.style.transform = `translateX(${(i % 2 ? 1 : -1) * Math.min(y, 900) * .12}px)`);
   marq.style.transform = `translateX(${-(y * .5) % (marq.scrollWidth / 2)}px)`;
   fls.forEach((f, i) => {
     const d = +f.dataset.depth;
