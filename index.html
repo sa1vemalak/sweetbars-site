@@ -209,7 +209,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <a href="#inicio" aria-label="Sweet Bars Confeitaria, início"><img class="wm" id="logo" src="img/wordmark-creme.png" alt="Sweet Bars Confeitaria" width="900" height="384"></a>
   <nav>
     <a class="hide" href="#cardapio">Cardápio</a>
-    <a class="hide" href="#entregas">Entregas</a>
     <button class="cartbtn" id="openCart" type="button">Pedido <b><span id="count">0</span></b></button>
   </nav>
 </header>
@@ -249,11 +248,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <h2 class="big">Monte seu pedido</h2>
   <p class="sub it">Escolha as quantidades e envie tudo de uma vez no nosso WhatsApp. O frete é calculado pelo CEP.</p>
   <div class="grid" id="grid"></div>
-</section>
-
-<section class="ship" id="entregas">
-  <div><h2 class="big">Entregas</h2><p class="it">O frete aparece sozinho no pedido quando você coloca o CEP.</p></div>
-  <ul id="shipList"></ul>
 </section>
 
 <section class="seu">
@@ -328,7 +322,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 {
 const P = [
   {id:'blondie', a:'Guirlanda', b:'Blondie Pistache', v:190, bits:'pistache', word:'PISTACHE', bg:'#F2262F', fg:'#FAF3EA', ac:'#FAF3EA', l2:'#8E1519',
-   top:'img/blondie-top.webp', spin:true, side:'img/blondie-lado.webp', chips:['25 cm de diâmetro','Serve 12/14 fatias'],
+   top:'img/blondie-top.webp', spin:true, side:'img/blondie-lado.webp?v=3', chips:['25 cm de diâmetro','Serve 12/14 fatias'],
    d:'Brownie blondie feito com chocolate branco nobre, finalizado com brigadeiro de pistache cremoso e toppings de morango, nozes e cereja.'},
   {id:'aoleite', a:'Guirlanda', b:'Ao Leite', v:190, bits:'choco', word:'AO LEITE', bg:'#8E1519', fg:'#FAF3EA', ac:'#FF5A5F', l2:'#FF4B52',
    top:'img/leite-top.webp', spin:true, side:'img/leite-lado.webp', chips:['25 cm de diâmetro','Serve 12/14 fatias'],
@@ -385,8 +379,6 @@ try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
 const buyHTML = id => `<button class="add" type="button" data-d="1" data-id="${id}">Adicionar ao pedido</button><div class="step"><button type="button" data-d="-1" data-id="${id}" aria-label="Tirar um">−</button><output data-q="${id}">0</output><button type="button" data-d="1" data-id="${id}" aria-label="Pôr mais um">+</button></div>`;
 
-$('shipList').innerHTML = FRETE_LISTA.map(([v, t]) => `<li><span>${t}</span><b>${brl(v)}</b></li>`).join('') +
-  '<li class="o"><span>Bangu, Realengo, Padre Miguel, Campo Grande, Santa Cruz, Sepetiba, Niterói, Baixada e outros bairros</span><b>A combinar</b></li><li class="o"><span>Retirada</span><b>Sem frete</b></li>';
 $('grid').innerHTML = P.map((p, i) => `
   <article class="card c${i + 1}">
     <div class="pic"><img src="${p.side}" alt="${p.a} ${p.b}" loading="lazy"></div>
