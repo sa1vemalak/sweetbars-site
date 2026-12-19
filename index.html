@@ -342,7 +342,6 @@ const FRETE = [
   {v:50, nome:'Guaratiba', b:['guaratiba','barra de guaratiba','pedra de guaratiba']},
   {v:60, nome:'São Conrado, Gávea e Zona Norte próxima', b:['sao conrado','gavea','meier','engenho de dentro','madureira','cascadura','penha','ramos','olaria','iraja','vista alegre']},
   {v:70, nome:'Zona Sul, Centro e Tijuca', b:['leblon','ipanema','copacabana','lagoa','jardim botanico','humaita','botafogo','leme','urca','flamengo','laranjeiras','catete','gloria','cosme velho','centro','lapa','santa teresa','tijuca','grajau','vila isabel','maracana','andarai','sao cristovao']},
-  {v:150, nome:'Bangu, Realengo, Campo Grande e Santa Cruz', b:['bangu','realengo','padre miguel','senador camara','campo grande','santa cruz','sepetiba']},
   {v:80, nome:'Ilha do Governador, Pavuna e Anchieta', b:['ilha do governador','freguesia (ilha do governador)','jardim guanabara','cacuia','portuguesa','taua','galeao','bancarios','cocota','moneró','monero','pitangueiras','praia da bandeira','ribeira','zumbi','jardim carioca','pavuna','anchieta']}
 ];
 const FRETE_LISTA = [
@@ -352,8 +351,7 @@ const FRETE_LISTA = [
   [50, 'Guaratiba, Barra de Guaratiba, Pedra de Guaratiba'],
   [60, 'São Conrado, Gávea, Méier, Engenho de Dentro, Madureira, Cascadura, Penha, Ramos, Olaria, Irajá, Vista Alegre'],
   [70, 'Leblon, Ipanema, Copacabana, Leme, Lagoa, Jardim Botânico, Humaitá, Botafogo, Urca, Flamengo, Laranjeiras, Catete, Glória, Cosme Velho, Centro, Lapa, Santa Teresa, Tijuca, Grajaú, Vila Isabel, Maracanã, Andaraí, São Cristóvão'],
-  [80, 'Ilha do Governador, Pavuna, Anchieta'],
-  [150, 'Bangu, Realengo, Padre Miguel, Senador Camará, Campo Grande, Santa Cruz, Sepetiba']
+  [80, 'Ilha do Governador, Pavuna, Anchieta']
 ];
 const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 function frete(bairro) {
@@ -379,7 +377,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } ca
 const buyHTML = id => `<button class="add" type="button" data-d="1" data-id="${id}">Adicionar ao pedido</button><div class="step"><button type="button" data-d="-1" data-id="${id}" aria-label="Tirar um">−</button><output data-q="${id}">0</output><button type="button" data-d="1" data-id="${id}" aria-label="Pôr mais um">+</button></div>`;
 
 $('shipList').innerHTML = FRETE_LISTA.map(([v, t]) => `<li><span>${t}</span><b>${brl(v)}</b></li>`).join('') +
-  '<li class="o"><span>Niterói, Baixada e outros bairros</span><b>A combinar</b></li><li class="o"><span>Retirada</span><b>Sem frete</b></li>';
+  '<li class="o"><span>Bangu, Realengo, Padre Miguel, Campo Grande, Santa Cruz, Sepetiba, Niterói, Baixada e outros bairros</span><b>A combinar</b></li><li class="o"><span>Retirada</span><b>Sem frete</b></li>';
 $('grid').innerHTML = P.map((p, i) => `
   <article class="card c${i + 1}">
     <div class="pic"><img src="${p.side}" alt="${p.a} ${p.b}" loading="lazy"></div>
