@@ -138,10 +138,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .seu .it{font-size:clamp(22px,2.4vw,32px);margin-top:18px;position:relative;z-index:2}
 .seu .go{position:relative;z-index:2;margin-top:34px;display:inline-flex;min-height:58px;align-items:center;padding:18px 32px 15px;border-radius:999px;background:var(--cr);color:var(--dr);font-weight:600;font-size:17px}
 .seu .fl{position:absolute;z-index:1}
-.seu .s1{left:6%;top:14%;width:clamp(80px,12vw,180px)}
-.seu .s2{right:8%;top:20%;width:clamp(60px,8vw,130px)}
-.seu .s3{left:18%;bottom:10%;width:clamp(50px,6vw,100px)}
-.seu .s4{right:20%;bottom:8%;width:clamp(70px,9vw,150px)}
+.seu .fl{opacity:.95}
+.seu .s1{left:-3%;top:8%;width:clamp(130px,19vw,300px)}
+.seu .s2{left:24%;top:6%;width:clamp(44px,5vw,80px)}
+.seu .s3{right:-4%;top:4%;width:clamp(130px,18vw,290px)}
+.seu .s4{left:8%;bottom:-6%;width:clamp(120px,16vw,260px)}
+.seu .s5{right:6%;bottom:6%;width:clamp(110px,14vw,230px)}
+.seu .s6{right:30%;bottom:8%;width:clamp(40px,4.4vw,70px)}
+@media (max-width:640px){.seu .s2,.seu .s6{display:none}.seu{padding-block:140px}}
 
 .foot{background:var(--ch);color:var(--cr);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:40px var(--g) 124px}
 .foot .wm{width:150px}
@@ -247,6 +251,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </section>
 
 <section class="seu">
+  <img class="fl s1" src="img/blondie-top.webp" alt="" data-depth="36">
+  <img class="fl s2" src="img/bri-2.webp" alt="" data-depth="-28">
+  <img class="fl s3" src="img/torta-top.webp" alt="" data-depth="22">
+  <img class="fl s4" src="img/leite-top.webp" alt="" data-depth="-34">
+  <img class="fl s5" src="img/cx6-recorte.webp" alt="" data-depth="18">
+  <img class="fl s6" src="img/bri-1.webp" alt="" data-depth="-20">
   <h2 class="big">Esse é seu.</h2>
   <p class="it">O resto da caixa a gente negocia.</p>
   <button class="go" type="button" id="openCart2">Ver meu pedido</button>
