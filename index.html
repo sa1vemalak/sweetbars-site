@@ -119,6 +119,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (max-width:900px){.card,.card:nth-child(4),.card:nth-child(5){grid-column:span 6}}
 @media (min-width:901px) and (max-width:1100px){.card{grid-column:span 3}.card:nth-child(5){grid-column:span 6}}
 
+/* entregas */
+.ship{background:var(--rd);color:var(--cr);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(56px,7vw,104px) var(--g)}
+.ship h2{font-size:clamp(56px,8vw,128px)}
+.ship .it{font-size:clamp(20px,2vw,26px);margin-top:16px;max-width:26ch}
+.ship ul{list-style:none;border-top:2px solid var(--cr)}
+.ship li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;align-items:center;border-bottom:1px solid rgba(250,243,234,.45);font-size:clamp(15px,1.3vw,18px);line-height:1.4}
+.ship li b{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(28px,2.6vw,38px);white-space:nowrap}
+.ship li span{flex:1 1 0}
+.ship li b{flex:none}
+.ship li.o{font-weight:400}
+.ship li.o b{font-family:inherit;font-weight:600;font-size:inherit}
+@media (max-width:900px){.ship{grid-template-columns:minmax(0,1fr)}}
+
 /* esse é seu */
 .seu{position:relative;background:var(--dr);color:var(--cr);text-align:center;padding:clamp(72px,10vw,150px) var(--g);overflow:hidden}
 .seu h2{font-size:clamp(70px,14vw,230px);position:relative;z-index:2}
@@ -173,6 +186,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .seg input:checked+span{background:var(--dr);color:var(--cr)}
 .seg input:focus-visible+span{outline:3px solid var(--dr);outline-offset:2px}
 .df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:2px solid var(--dr)}
+.sums{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;margin-bottom:6px}
+.sums span:nth-child(even){text-align:right;font-weight:600}
 .total{display:flex;justify-content:space-between;align-items:baseline;color:var(--dr);margin-bottom:12px}
 .total b{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px}
 .send{display:flex;width:100%;justify-content:center;align-items:center;min-height:56px;border-radius:999px;background:var(--dr);color:var(--cr);font-weight:600;font-size:17px;text-decoration:none;padding:16px 20px 13px}
@@ -188,7 +203,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <a href="#inicio" aria-label="Sweet Bars Confeitaria, início"><img class="wm" id="logo" src="img/wordmark-creme.png" alt="Sweet Bars Confeitaria" width="900" height="384"></a>
   <nav>
     <a class="hide" href="#cardapio">Cardápio</a>
-    <a class="hide" href="https://www.instagram.com/_sweetbars">Instagram</a>
+    <a class="hide" href="#entregas">Entregas</a>
     <button class="cartbtn" id="openCart" type="button">Pedido <b><span id="count">0</span></b></button>
   </nav>
 </header>
@@ -209,7 +224,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="side right" id="right">
     <p class="k">Valor</p>
     <p class="price"><span id="price">190</span><small>,00</small></p>
-    <p class="note">Valor da entrega não incluso.</p>
+    <p class="note">Valor da entrega não incluso. O frete é calculado pelo CEP no pedido.</p>
     <div class="buy" id="sbuy"></div>
   </div>
   <div class="ctrl">
@@ -225,8 +240,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <section class="menu" id="cardapio">
   <h2 class="big">Monte seu pedido</h2>
-  <p class="sub it">Escolha as quantidades e envie tudo de uma vez no nosso WhatsApp. Valor da entrega não incluso.</p>
+  <p class="sub it">Escolha as quantidades e envie tudo de uma vez no nosso WhatsApp. O frete é calculado pelo CEP.</p>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="ship" id="entregas">
+  <div><h2 class="big">Entregas</h2><p class="it">O frete aparece sozinho no pedido quando você coloca o CEP.</p></div>
+  <ul id="shipList"></ul>
 </section>
 
 <section class="seu">
@@ -288,9 +308,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
   </div>
   <div class="df">
-    <div class="total"><span>Total<br><small style="font-size:13px">Entrega não inclusa</small></span><b id="total">R$ 0,00</b></div>
+    <div class="sums"><span>Doces</span><span id="sub">R$ 0,00</span><span>Frete</span><span id="frete">Informe o CEP</span></div>
+    <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
     <a class="send" id="send" href="https://wa.me/5521999005151" aria-disabled="true">Enviar pedido no WhatsApp</a>
-    <p class="dnote">O valor da entrega não está incluso. Abre o WhatsApp da Sweet Bars com o pedido já escrito.</p>
+    <p class="dnote">O frete sai pelo bairro do CEP. Fora da tabela, a gente combina no WhatsApp.</p>
   </div>
 </aside>
 
@@ -314,6 +335,34 @@ const P = [
    d:'Uma opção presenteável para o Natal, com 4 brigadeiros, sendo 2 ao leite e 2 brancos.'}
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
+const FRETE = [
+  {v:15, nome:'Recreio, Vargens, Camorim e Curicica', b:['recreio dos bandeirantes','recreio','vargem grande','vargem pequena','vargens','camorim','curicica']},
+  {v:25, nome:'Jacarepaguá e arredores', b:['jacarepagua','taquara','freguesia','freguesia (jacarepagua)','pechincha','anil','tanque','gardenia azul','cidade de deus']},
+  {v:30, nome:'Barra, Itanhangá, Joá e Grumari', b:['barra da tijuca','barra','itanhanga','joa','grumari']},
+  {v:50, nome:'Guaratiba, Campo Grande, Bangu e Realengo', b:['guaratiba','barra de guaratiba','pedra de guaratiba','campo grande','bangu','realengo','padre miguel','senador camara']},
+  {v:60, nome:'São Conrado, Gávea, Santa Cruz e Zona Norte próxima', b:['sao conrado','gavea','santa cruz','sepetiba','meier','engenho de dentro','madureira','cascadura','penha','ramos','olaria','iraja','vista alegre']},
+  {v:70, nome:'Zona Sul, Centro e Tijuca', b:['leblon','ipanema','copacabana','lagoa','jardim botanico','humaita','botafogo','leme','urca','flamengo','laranjeiras','catete','gloria','cosme velho','centro','lapa','santa teresa','tijuca','grajau','vila isabel','maracana','andarai','sao cristovao']},
+  {v:80, nome:'Ilha do Governador, Pavuna e Anchieta', b:['ilha do governador','freguesia (ilha do governador)','jardim guanabara','cacuia','portuguesa','taua','galeao','bancarios','cocota','moneró','monero','pitangueiras','praia da bandeira','ribeira','zumbi','jardim carioca','pavuna','anchieta']}
+];
+const FRETE_LISTA = [
+  [15, 'Recreio, Vargem Grande, Vargem Pequena, Camorim, Curicica'],
+  [25, 'Jacarepaguá, Taquara, Freguesia, Pechincha, Anil, Tanque, Gardênia Azul, Cidade de Deus'],
+  [30, 'Barra da Tijuca, Itanhangá, Joá, Grumari'],
+  [50, 'Guaratiba, Campo Grande, Bangu, Realengo, Padre Miguel, Senador Camará'],
+  [60, 'São Conrado, Gávea, Santa Cruz, Sepetiba, Méier, Engenho de Dentro, Madureira, Cascadura, Penha, Ramos, Olaria, Irajá, Vista Alegre'],
+  [70, 'Leblon, Ipanema, Copacabana, Leme, Lagoa, Jardim Botânico, Humaitá, Botafogo, Urca, Flamengo, Laranjeiras, Catete, Glória, Cosme Velho, Centro, Lapa, Santa Teresa, Tijuca, Grajaú, Vila Isabel, Maracanã, Andaraí, São Cristóvão'],
+  [80, 'Ilha do Governador, Pavuna, Anchieta']
+];
+const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function frete(bairro) {
+  const b = norm(bairro);
+  if (!b) return null;
+  let best = null, len = 0;
+  FRETE.forEach(f => f.b.forEach(x => {
+    if ((b === x || b.startsWith(x + ' ')) && x.length > len) { best = f; len = x.length; }
+  }));
+  return best;
+}
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -327,6 +376,8 @@ try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
 const buyHTML = id => `<button class="add" type="button" data-d="1" data-id="${id}">Adicionar ao pedido</button><div class="step"><button type="button" data-d="-1" data-id="${id}" aria-label="Tirar um">−</button><output data-q="${id}">0</output><button type="button" data-d="1" data-id="${id}" aria-label="Pôr mais um">+</button></div>`;
 
+$('shipList').innerHTML = FRETE_LISTA.map(([v, t]) => `<li><span>${t}</span><b>${brl(v)}</b></li>`).join('') +
+  '<li class="o"><span>Niterói, Baixada e outros bairros</span><b>A combinar</b></li><li class="o"><span>Retirada</span><b>Sem frete</b></li>';
 $('grid').innerHTML = P.map((p, i) => `
   <article class="card c${i + 1}">
     <div class="pic"><img src="${p.side}" alt="${p.a} ${p.b}" loading="lazy"></div>
@@ -346,7 +397,14 @@ function render() {
   $('barQty').textContent = qty + (qty === 1 ? ' item no pedido' : ' itens no pedido');
   $('barTotal').textContent = brl(sum);
   $('bar').classList.toggle('on', qty > 0 && !open);
-  $('total').textContent = brl(sum);
+  const ret = $('modoRet').checked, dt = $('data').value;
+  const cid = norm($('cidade').value);
+  const fr = ret || (cid && !cid.startsWith('rio de janeiro')) ? null : frete($('bairro').value);
+  const temBairro = !!$('bairro').value.trim();
+  const fv = fr ? fr.v : 0;
+  $('sub').textContent = brl(sum);
+  $('frete').textContent = ret ? 'Retirada' : fr ? brl(fr.v) : temBairro ? 'A combinar' : 'Informe o CEP';
+  $('total').textContent = brl(sum + fv);
   $('lines').innerHTML = ids.length ? ids.map(id => `
     <div class="line">
       <img src="${byId[id].side}" alt="">
@@ -357,11 +415,12 @@ function render() {
   $('fields').hidden = !ids.length;
   const msg = ['Olá, Sweet Bars! Quero fazer este pedido de Natal:', '',
     ...ids.map(id => `${cart[id]}x ${byId[id].a} ${byId[id].b} (${brl(cart[id] * byId[id].v)})`), '',
-    'Total: ' + brl(sum) + ' (valor da entrega não incluso)'];
+    'Subtotal: ' + brl(sum),
+    ret ? 'Frete: retirada' : fr ? `Frete (${$('bairro').value.trim()}): ${brl(fr.v)}` : 'Frete: a combinar',
+    'Total: ' + brl(sum + fv)];
   const g = id => $(id).value.trim();
   const nome = g('nome'), obs = g('obs');
   const end = [[g('rua'), g('num')].filter(Boolean).join(', '), g('comp'), g('bairro'), g('cidade'), g('cep') && 'CEP ' + g('cep')].filter(Boolean).join(' - ');
-  const ret = $('modoRet').checked, dt = $('data').value;
   $('endBox').hidden = ret;
   msg.push('');
   if (nome) msg.push('Nome: ' + nome);
