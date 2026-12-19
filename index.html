@@ -330,7 +330,7 @@ const P = [
   {id:'torta', a:'Torta', b:'Cookie', v:220, bits:'choco', word:'NUTELLA', bg:'#3A1E1A', fg:'#FAF3EA', ac:'#F2262F', l2:'#F2262F',
    top:'img/torta-top.webp', spin:true, side:'img/torta-lado.webp', chips:['25 cm de diâmetro','Serve 12/14 fatias'],
    d:'Nossa tradicional torta cookie, feita com uma massa amanteigada e muita Nutella!'},
-  {id:'cx6', a:'Caixa Mimo', b:'6 doces', v:25, bits:'micanga', word:'3 + 3', bg:'#FAF3EA', fg:'#8E1519', ac:'#F2262F', l2:'#F2262F',
+  {id:'cx6', a:'Caixa Mimo', b:'6 doces', v:25, bits:'micanga', word:'3+3', bg:'#FAF3EA', fg:'#8E1519', ac:'#F2262F', l2:'#F2262F',
    top:'img/cx6-recorte.webp', side:'img/cx6-recorte.webp', chips:['3 ao leite com miçanga','3 ninho com Nutella'],
    d:'Mais uma opção ótima de Natal, com 6 brigadeiros personalizados, sendo 3 ao leite com miçanga e 3 ninho com Nutella.'},
   {id:'cx4', a:'Caixa Mimo', b:'4 doces', v:15, bits:'cubos', word:'MIMO', bg:'#F2262F', fg:'#FAF3EA', ac:'#FAF3EA', l2:'#8E1519',
@@ -464,7 +464,7 @@ function fit() {
   const n = W > 900 ? 6 : 7;
   const fs = H / (n * .84);
   st.style.setProperty('--fs', fs + 'px');
-  const line = Array(5).fill(word).join(' ');
+  const line = Array(5).fill(word).join(/\d/.test(word) ? '+' : ' ');
   st.innerHTML = Array.from({length: n}, (_, i) => `<p class="big"><span style="margin-left:${i % 2 ? -fs * 2 : 0}px">${line}</span></p>`).join('');
 }
 addEventListener('resize', fit);
