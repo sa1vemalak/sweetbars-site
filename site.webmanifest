@@ -1,0 +1,15 @@
+{
+  "name": "Sweet Bars Confeitaria",
+  "short_name": "Sweet Bars",
+  "description": "Cardápio de Natal da Sweet Bars: guirlandas, torta cookie e caixas de brigadeiro.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2262F",
+  "theme_color": "#F2262F",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
