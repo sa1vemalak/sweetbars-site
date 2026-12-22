@@ -71,11 +71,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .stack.in p:nth-child(even) span{transform:translateX(-30%);opacity:0}
 .pa{position:absolute;top:50%;z-index:4;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:color-mix(in srgb,var(--fg) 18%,transparent);color:var(--fg);border:1.5px solid color-mix(in srgb,var(--fg) 45%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:.85;transition:background-color .6s,color .6s,border-color .6s,transform .2s}
 .pa svg{width:16px;height:16px}
-.pa.l{left:var(--g)}
+.pa.l{left:var(--g);animation:nudgel 2.4s ease-in-out infinite}
 .pa.r{right:var(--g);animation:nudge 2.4s ease-in-out infinite}
 .pa:active{transform:scale(.92)}
 @keyframes nudge{0%,70%,100%{translate:0}80%{translate:6px}90%{translate:-2px}}
-@media (prefers-reduced-motion:reduce){.pa.r{animation:none}}
+@keyframes nudgel{0%,70%,100%{translate:0}80%{translate:-6px}90%{translate:2px}}
+@media (prefers-reduced-motion:reduce){.pa.r,.pa.l{animation:none}}
 .prod{position:relative;width:min(48svh,38vw,520px);aspect-ratio:1;z-index:2}
 .prod .spin{width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .prod img{width:100%;height:100%!important;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(30,5,5,.5));will-change:transform}
