@@ -69,6 +69,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .stack.in span{transition:none}
 .stack.in p:nth-child(odd) span{transform:translateX(30%);opacity:0}
 .stack.in p:nth-child(even) span{transform:translateX(-30%);opacity:0}
+.pa{position:absolute;top:50%;z-index:4;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 24px rgba(30,5,5,.28);transition:background-color .6s,color .6s,transform .2s}
+.pa svg{width:22px;height:22px}
+.pa.l{left:var(--g)}
+.pa.r{right:var(--g);animation:nudge 2.4s ease-in-out infinite}
+.pa:active{transform:scale(.92)}
+@keyframes nudge{0%,70%,100%{translate:0}80%{translate:6px}90%{translate:-2px}}
+@media (prefers-reduced-motion:reduce){.pa.r{animation:none}}
 .prod{position:relative;width:min(48svh,38vw,520px);aspect-ratio:1;z-index:2}
 .prod .spin{width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .prod img{width:100%;height:100%!important;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(30,5,5,.5));will-change:transform}
@@ -242,6 +249,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="stack" id="stack" aria-hidden="true"><p class="big"><span>PISTACHE</span></p><p class="big"><span>PISTACHE</span></p><p class="big"><span>PISTACHE</span></p></div>
     <canvas class="crumbs" id="crumbs" aria-hidden="true"></canvas>
     <div class="prod"><div class="spin" id="spin"><img id="pimg" src="img/blondie-top.webp" alt="Guirlanda Blondie Pistache vista de cima"></div></div>
+    <button type="button" class="pa l" id="pprev" aria-label="Doce anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="pa r" id="pnext" aria-label="Próximo doce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="info">
     <div class="side left" id="left">
@@ -528,6 +537,8 @@ function go(n) {
 }
 $('prev').addEventListener('click', () => go(cur - 1));
 $('next').addEventListener('click', () => go(cur + 1));
+$('pprev').addEventListener('click', () => go(cur - 1));
+$('pnext').addEventListener('click', () => go(cur + 1));
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') return openCart(false);
