@@ -69,8 +69,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .stack.in span{transition:none}
 .stack.in p:nth-child(odd) span{transform:translateX(30%);opacity:0}
 .stack.in p:nth-child(even) span{transform:translateX(-30%);opacity:0}
-.pa{position:absolute;top:50%;z-index:4;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 24px rgba(30,5,5,.28);transition:background-color .6s,color .6s,transform .2s}
-.pa svg{width:22px;height:22px}
+.pa{position:absolute;top:50%;z-index:4;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:color-mix(in srgb,var(--fg) 18%,transparent);color:var(--fg);border:1.5px solid color-mix(in srgb,var(--fg) 45%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:.85;transition:background-color .6s,color .6s,border-color .6s,transform .2s}
+.pa svg{width:16px;height:16px}
 .pa.l{left:var(--g)}
 .pa.r{right:var(--g);animation:nudge 2.4s ease-in-out infinite}
 .pa:active{transform:scale(.92)}
